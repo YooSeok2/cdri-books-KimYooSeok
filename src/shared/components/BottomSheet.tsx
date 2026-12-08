@@ -10,6 +10,7 @@ import {
 import CloseIcon from "@/assets/icons/close.svg";
 import Button from "@/shared/components/Button";
 import Txt from "@/shared/components/Txt";
+import { focusAutofocusTarget } from "@/utils/common/focus";
 
 type BottomSheetProps = {
   open: boolean;
@@ -31,7 +32,10 @@ export default function BottomSheet({
     const dialog = dialogRef.current;
     if (!dialog) return;
 
-    if (open && !dialog.open) dialog.showModal();
+    if (open && !dialog.open) {
+      dialog.showModal();
+      focusAutofocusTarget(dialog);
+    }
     if (!open && dialog.open) dialog.close();
   }, [open]);
 
