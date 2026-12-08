@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
+import Txt from "@/shared/components/Txt";
+
+export const metadata: Metadata = {
+  title: "내가 찜한 책",
+};
+
 export default function WishlistPage() {
   return (
-    <main className="mx-auto w-full max-w-content px-4 pt-6 md:px-6 md:pt-20">
-      <h1 className="text-title-1">내가 찜한 책</h1>
-    </main>
+    <Txt as="h1" typography="title-1">
+      내가 찜한 책
+    </Txt>
   );
 }
