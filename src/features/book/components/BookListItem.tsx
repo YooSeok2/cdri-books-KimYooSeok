@@ -5,6 +5,7 @@ import ChevronDownIcon from "@/assets/icons/chevron-down.svg";
 import BookPrice from "@/features/book/components/BookPrice";
 import BookThumbnail from "@/features/book/components/BookThumbnail";
 import PurchaseLink from "@/features/book/components/PurchaseLink";
+import WishButton from "@/features/book/components/WishButton";
 import type { Book } from "@/features/book/types";
 import Button from "@/shared/components/Button";
 import { cn } from "@/utils/common/cn";
@@ -61,7 +62,9 @@ export default function BookListItem({ book }: BookListItemProps) {
               src={book.thumbnail}
               variant="expanded"
               className="self-center md:self-start"
-            />
+            >
+              <WishButton book={book} variant="expanded" />
+            </BookThumbnail>
             <div className="min-w-0 flex-1 md:ml-8">
               <div className="md:flex md:items-baseline md:gap-4">
                 <h3 className="text-title-2 text-fg-primary">{book.title}</h3>
@@ -88,7 +91,9 @@ export default function BookListItem({ book }: BookListItemProps) {
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4 md:h-25 md:flex-nowrap md:gap-0">
-            <BookThumbnail src={book.thumbnail} variant="collapsed" />
+            <BookThumbnail src={book.thumbnail} variant="collapsed">
+              <WishButton book={book} variant="collapsed" />
+            </BookThumbnail>
             <div className="min-w-0 flex-1 md:ml-8">
               <h3 className="line-clamp-2 text-title-3 text-fg-primary md:line-clamp-1">
                 {book.title}
