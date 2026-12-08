@@ -7,7 +7,7 @@ type ResultHeaderProps = {
 
 export default function ResultHeader({ label, count }: ResultHeaderProps) {
   return (
-    <div className="mt-6 flex items-center gap-4 text-body-2 text-fg-primary">
+    <h2 className="mt-6 flex items-center gap-4 text-body-2 text-fg-primary">
       <span>{label}</span>
       <span aria-live="polite" className="flex items-center">
         총
@@ -20,6 +20,6 @@ export default function ResultHeader({ label, count }: ResultHeaderProps) {
         )}
         건
       </span>
-    </div>
+    </h2>
   );
 }

@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import {
+  isActivePath,
+  NAV_ITEMS,
+  NAV_LABEL,
+} from "@/shared/constants/navigation";
 import { cn } from "@/utils/common/cn";
-
-const NAV_ITEMS = [
-  { href: "/search", label: "도서 검색" },
-  { href: "/wishlist", label: "내가 찜한 책" },
-] as const;
 
 export default function Gnb() {
   const pathname = usePathname();
@@ -27,12 +27,12 @@ export default function Gnb() {
           />
         </Link>
         <nav
-          aria-label="주요 메뉴"
-          className="h-full md:absolute md:left-1/2 md:-translate-x-1/2"
+          aria-label={NAV_LABEL}
+          className="absolute left-1/2 hidden h-full -translate-x-1/2 md:block"
         >
-          <ul className="flex h-full gap-5 md:gap-12">
+          <ul className="flex h-full gap-12">
             {NAV_ITEMS.map(({ href, label }) => {
-              const isActive = pathname.startsWith(href);
+              const isActive = isActivePath(pathname, href);
               return (
                 <li key={href}>
                   <Link

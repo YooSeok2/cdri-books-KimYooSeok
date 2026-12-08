@@ -4,11 +4,14 @@ import { cn } from "@/utils/common/cn";
 export default function Skeleton({
   className,
   ...props
-}: ComponentProps<"div">) {
+}: ComponentProps<"span">) {
   return (
-    <div
+    <span
       aria-hidden
-      className={cn("animate-pulse rounded-md bg-surface-muted", className)}
+      className={cn(
+        "block animate-pulse rounded-md bg-surface-muted",
+        className,
+      )}
       {...props}
     />
   );
