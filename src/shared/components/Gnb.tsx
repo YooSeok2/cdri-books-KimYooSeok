@@ -34,12 +34,14 @@ export default function Gnb() {
                     href={href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative flex h-full items-center text-body-1 whitespace-nowrap text-fg-secondary transition-colors duration-200 hover:text-fg-primary",
+                      "group relative flex h-full touch-manipulation items-center text-body-1 whitespace-nowrap text-fg-secondary transition-colors duration-200 select-none hover:text-fg-primary",
                       isActive &&
                         "text-fg-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary",
                     )}
                   >
-                    {label}
+                    <span className="-mx-3 rounded-lg px-3 py-1.5 transition duration-200 group-active:scale-95 group-active:bg-line group-active:duration-0">
+                      {label}
+                    </span>
                   </Link>
                 </li>
               );

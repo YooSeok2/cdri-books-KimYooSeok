@@ -15,9 +15,10 @@ export function useNavItems() {
     () => SEARCH_PATH,
   );
 
-  return NAV_ITEMS.map(({ path, label, icon }) => ({
+  return NAV_ITEMS.map(({ path, label, shortLabel, icon }) => ({
     path,
     label,
+    shortLabel,
     icon,
     href: path === SEARCH_PATH ? lastSearchUrl : path,
     isActive: pathname.startsWith(path),
