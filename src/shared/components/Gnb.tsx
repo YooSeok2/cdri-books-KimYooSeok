@@ -2,16 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  isActivePath,
-  NAV_ITEMS,
-  NAV_LABEL,
-} from "@/shared/constants/navigation";
+import { useNavItems } from "@/hooks/useNavItems";
+import { NAV_LABEL } from "@/shared/constants/navigation";
 import { cn } from "@/utils/common/cn";
 
 export default function Gnb() {
-  const pathname = usePathname();
+  const navItems = useNavItems();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface">
@@ -31,10 +27,9 @@ export default function Gnb() {
           className="absolute left-1/2 hidden h-full -translate-x-1/2 md:block"
         >
           <ul className="flex h-full gap-12">
-            {NAV_ITEMS.map(({ href, label }) => {
-              const isActive = isActivePath(pathname, href);
+            {navItems.map(({ path, href, label, isActive }) => {
               return (
-                <li key={href}>
+                <li key={path}>
                   <Link
                     href={href}
                     aria-current={isActive ? "page" : undefined}

@@ -1,10 +1,15 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import DetailSearch from "@/features/search/components/DetailSearch";
 import SearchBar from "@/features/search/components/SearchBar";
 import SearchResults from "@/features/search/components/SearchResults";
-import { parseSearchParams } from "@/features/search/utils/searchUrl";
+import {
+  buildSearchUrl,
+  parseSearchParams,
+} from "@/features/search/utils/searchUrl";
+import { SEARCH_PATH, saveLastSearchUrl } from "@/utils/common/lastSearchUrl";
 
 export function SearchViewFallback() {
   return (
@@ -15,6 +20,11 @@ export function SearchViewFallback() {
 export default function SearchView() {
   const searchParams = useSearchParams();
   const params = parseSearchParams(searchParams);
+  const currentSearchUrl = params.query ? buildSearchUrl(params) : SEARCH_PATH;
+
+  useEffect(() => {
+    saveLastSearchUrl(currentSearchUrl);
+  }, [currentSearchUrl]);
 
   return (
     <>

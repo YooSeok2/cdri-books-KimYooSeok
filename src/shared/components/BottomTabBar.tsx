@@ -1,16 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  isActivePath,
-  NAV_ITEMS,
-  NAV_LABEL,
-} from "@/shared/constants/navigation";
+import { useNavItems } from "@/hooks/useNavItems";
+import { NAV_LABEL } from "@/shared/constants/navigation";
 import { cn } from "@/utils/common/cn";
 
 export default function BottomTabBar() {
-  const pathname = usePathname();
+  const navItems = useNavItems();
 
   return (
     <nav
@@ -18,10 +14,9 @@ export default function BottomTabBar() {
       className="fixed bottom-0 left-1/2 z-40 -translate-x-1/2 px-3 pb-safe md:hidden"
     >
       <ul className="flex items-center gap-2.5 rounded-full bg-surface px-7.5 py-1 shadow-tabbar">
-        {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
-          const isActive = isActivePath(pathname, href);
+        {navItems.map(({ path, href, label, icon: Icon, isActive }) => {
           return (
-            <li key={href}>
+            <li key={path}>
               <Link
                 href={href}
                 aria-current={isActive ? "page" : undefined}
