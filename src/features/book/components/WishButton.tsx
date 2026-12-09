@@ -35,7 +35,7 @@ export default function WishButton({ book, variant }: WishButtonProps) {
       disabled={!isHydrated}
       onClick={handleClick}
       className={cn(
-        "absolute top-0 right-0 flex items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
+        "absolute top-[-6px] right-[-6px] flex items-center justify-center focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
         styles.button,
       )}
     >
