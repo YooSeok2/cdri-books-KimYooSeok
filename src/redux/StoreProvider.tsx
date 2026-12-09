@@ -11,8 +11,13 @@ import { hydrateSearchHistory } from "@/redux/slices/searchHistorySlice";
 import { hydrateWishlist } from "@/redux/slices/wishlistSlice";
 import { makeStore } from "@/redux/store";
 
+const createStoreWithServerState = () => {
+  const store = makeStore();
+  return { store, serverState: store.getState() };
+};
+
 export default function StoreProvider({ children }: { children: ReactNode }) {
-  const [store] = useState(makeStore);
+  const [{ store, serverState }] = useState(createStoreWithServerState);
 
   useEffect(() => {
     const syncFromStorage = () => {
@@ -29,5 +34,9 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("storage", handleStorage);
   }, [store]);
 
-  return <Provider store={store}>{children}</Provider>;
+  return (
+    <Provider store={store} serverState={serverState}>
+      {children}
+    </Provider>
+  );
 }

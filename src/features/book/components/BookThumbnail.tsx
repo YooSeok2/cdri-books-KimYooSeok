@@ -11,8 +11,8 @@ const THUMBNAIL_STYLES = {
     loading: "lazy",
   },
   expanded: {
-    frame: "h-57.5 w-40 rounded-lg md:h-70 md:w-52.5",
-    sizes: "(min-width: 768px) 210px, 160px",
+    frame: "h-57.5 w-40 rounded-lg lg:h-70 lg:w-52.5",
+    sizes: "(min-width: 1024px) 210px, 160px",
     loading: "eager",
   },
 } as const;

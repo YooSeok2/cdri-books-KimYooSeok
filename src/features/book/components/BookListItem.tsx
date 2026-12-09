@@ -66,12 +66,10 @@ export default function BookListItem({ book }: BookListItemProps) {
               <WishButton book={book} variant="expanded" />
             </BookThumbnail>
             <div className="min-w-0 flex-1 md:ml-8">
-              <div className="md:flex md:items-baseline md:gap-4">
+              <div>
                 <h3 className="text-title-2 text-fg-primary">{book.title}</h3>
                 {authors && (
-                  <p className="mt-1 text-body-2 text-fg-tertiary md:mt-0">
-                    {authors}
-                  </p>
+                  <p className="mt-1 text-body-2 text-fg-tertiary">{authors}</p>
                 )}
               </div>
               <p className="mt-4 text-body-2 font-bold text-fg-primary">
@@ -81,7 +79,7 @@ export default function BookListItem({ book }: BookListItemProps) {
                 {book.contents}
               </p>
             </div>
-            <div className="flex flex-col gap-7 md:w-60 md:shrink-0 md:items-end md:justify-between">
+            <div className="flex flex-col gap-7 md:w-48 md:shrink-0 md:items-end md:justify-between lg:w-60">
               {toggleButton}
               <div className="flex flex-col gap-7 md:items-end">
                 <BookPrice book={book} variant="expanded" />

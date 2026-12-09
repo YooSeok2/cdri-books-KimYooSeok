@@ -54,7 +54,10 @@ export default function Pagination({
           {item === currentPage ? (
             <span
               aria-current="page"
-              className={cn(itemClassName, "bg-primary font-bold text-white")}
+              className={cn(
+                itemClassName,
+                "bg-primary-strong font-bold text-white",
+              )}
             >
               {item}
             </span>

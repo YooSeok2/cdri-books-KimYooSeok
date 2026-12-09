@@ -5,11 +5,12 @@
 
   --color-primary: #4880ee;
   --color-primary-strong: #3a6cd4;
+  --color-primary-deep: #2f5bb8;
   --color-primary-weak: #eef3fd;
 
   --color-fg-primary: #1a1e27;
   --color-fg-secondary: #4e5562;
-  --color-fg-tertiary: #8d94a0;
+  --color-fg-tertiary: #646e7b;
   --color-fg-disabled: #b1b8c0;
 
   --color-line: #e6e8eb;
@@ -98,6 +99,11 @@
     word-break: keep-all;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
   button:not(:disabled),

@@ -8,6 +8,14 @@ export const getTotalPages = (
   maxPage = Number.POSITIVE_INFINITY,
 ) => Math.min(Math.ceil(itemCount / pageSize), maxPage);
 
+export const parsePageParam = (rawPage: string | null) => {
+  const page = Number(rawPage);
+  return Number.isInteger(page) && page >= 1 ? page : 1;
+};
+
+export const paginate = <T>(items: T[], page: number, pageSize: number) =>
+  items.slice((page - 1) * pageSize, page * pageSize);
+
 export const clampPage = (page: number, totalPages: number) =>
   Math.min(Math.max(page, 1), Math.max(totalPages, 1));
 

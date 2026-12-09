@@ -27,7 +27,7 @@ export default function BottomTabBar() {
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
                   "flex min-h-12 min-w-12.5 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-caption whitespace-nowrap transition-colors duration-200",
-                  isActive ? "text-fg-primary" : "text-fg-disabled",
+                  isActive ? "text-fg-primary" : "text-fg-tertiary",
                 )}
               >
                 <Icon aria-hidden className="size-6" />

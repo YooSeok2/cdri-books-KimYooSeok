@@ -7,11 +7,15 @@ type BookListProps = ComponentProps<"ul"> & {
 };
 
 export default function BookList({ books, ...props }: BookListProps) {
+  const occurrences = new Map<string, number>();
+
   return (
     <ul {...props}>
-      {books.map((book, index) => (
-        <BookListItem key={`${book.id}:${index}`} book={book} />
-      ))}
+      {books.map((book) => {
+        const occurrence = occurrences.get(book.id) ?? 0;
+        occurrences.set(book.id, occurrence + 1);
+        return <BookListItem key={`${book.id}#${occurrence}`} book={book} />;
+      })}
     </ul>
   );
 }

@@ -20,7 +20,7 @@ export default function ResultHeader({ label, count, ref }: ResultHeaderProps) {
         {count === undefined ? (
           <Skeleton className="mx-1 h-4 w-8" />
         ) : (
-          <strong className="mx-0.5 font-medium text-primary">
+          <strong className="mx-0.5 font-medium text-primary-strong">
             {count.toLocaleString()}
           </strong>
         )}
